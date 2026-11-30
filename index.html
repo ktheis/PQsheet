@@ -114,76 +114,31 @@
         </div>
     </div>
 
-    <!-- Help & Tutorials Modal -->
-    <div id="help-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h2 id="help-modal-title">PQcalc Tutorials &amp; Examples</h2>
-                <button type="button" class="modal-close-btn" aria-label="Close dialog">&times;</button>
-            </div>
-            <div class="modal-body">
-                <p>Click <strong>"Try This Example"</strong> to insert any scenario directly into your calculation workspace.</p>
-
-                <div class="tutorial-grid">
-                    <div class="tutorial-card">
-                        <h4>1. Quantities &amp; Basic Math</h4>
-                        <p>Assign quantities with names, numbers, and units. Do arithmetic naturally.</p>
-                        <pre>length = 5.0 m&#10;width = 3.2 m&#10;area = length * width</pre>
-                        <button type="button" class="btn-try-example" data-code="length = 5.0 m&#10;width = 3.2 m&#10;area = length * width">Try This Example</button>
-                    </div>
-
-                    <div class="tutorial-card">
-                        <h4>2. Unit Conversions ('in')</h4>
-                        <p>Convert calculated results into any compatible units.</p>
-                        <pre>d = 120 km&#10;t = 1.5 h&#10;speed = d / t&#10;speed in m/s</pre>
-                        <button type="button" class="btn-try-example" data-code="d = 120 km&#10;t = 1.5 h&#10;speed = d / t&#10;speed in m/s">Try This Example</button>
-                    </div>
-
-                    <div class="tutorial-card">
-                        <h4>3. Uncertainty Propagation</h4>
-                        <p>Enter values with uncertainties in least significant digits, e.g. <code>10.5(2)</code>. PQcalc tracks error propagation and significant figures.</p>
-                        <pre>x = 10.5(2) m&#10;t = 2.0(1) s&#10;v = x / t</pre>
-                        <button type="button" class="btn-try-example" data-code="x = 10.5(2) m&#10;t = 2.0(1) s&#10;v = x / t">Try This Example</button>
-                    </div>
-
-                    <div class="tutorial-card">
-                        <h4>4. Chemistry &amp; Molar Masses</h4>
-                        <p>Look up molar masses with <code>M[Formula]</code> and label samples with bracketed formulas like <code>m[CaCl2]</code> and <code>n[CaCl2]</code>.</p>
-                        <pre>m[CaCl2] = 50.0 g&#10;n[CaCl2] = m[CaCl2] / M[CaCl2]</pre>
-                        <button type="button" class="btn-try-example" data-code="m[CaCl2] = 50.0 g&#10;n[CaCl2] = m[CaCl2] / M[CaCl2]">Try This Example</button>
-                    </div>
-
-                    <div class="tutorial-card">
-                        <h4>5. Chemical Reaction Equations</h4>
-                        <p>Prefix reaction equations with <code>!</code> to check balancing and stoichiometry.</p>
-                        <pre>! 2 H2 + O2 -&gt; 2 H2O&#10;! 4Fe + 3O2 -&gt; 2Fe2O3</pre>
-                        <button type="button" class="btn-try-example" data-code="! 2 H2 + O2 -&gt; 2 H2O&#10;! 4Fe + 3O2 -&gt; 2Fe2O3">Try This Example</button>
-                    </div>
-
-                    <div class="tutorial-card">
-                        <h4>6. Converting 'using' Relations</h4>
-                        <p>Use known relations to convert between chemical amount and mass or volume.</p>
-                        <pre>c_sol = 0.50 mol/L&#10;V_sol = 25.0 mL&#10;n_sol = c_sol * V_sol&#10;n_sol using mmol</pre>
-                        <button type="button" class="btn-try-example" data-code="c_sol = 0.50 mol/L&#10;V_sol = 25.0 mL&#10;n_sol = c_sol * V_sol&#10;n_sol using mmol">Try This Example</button>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="modal-close-action">Close</button>
-            </div>
-        </div>
-    </div>
-
     <!-- Full-Screen Spreadsheet Tab View -->
     <div id="spreadsheet-view" class="spreadsheet-view" hidden>
         <div class="sheet-tabbar" role="tablist">
             <button type="button" id="tab-calculator" class="sheet-tab" role="tab" aria-selected="false">Calculator</button>
             <button type="button" id="tab-spreadsheet" class="sheet-tab active" role="tab" aria-selected="true">Spreadsheet</button>
+            <button type="button" id="tab-sheet-manual" class="sheet-tab" role="tab" aria-selected="false">Manual</button>
             <div class="sheet-tabbar-actions">
                 <button type="button" id="btn-sheet-export" class="sheet-action-btn">Export</button>
             </div>
         </div>
         <div id="spreadsheet-container" class="sheet-container"></div>
+    </div>
+
+    <!-- Full-Screen User Manual Tab View -->
+    <div id="manual-view" class="manual-view" hidden>
+        <div class="sheet-tabbar" role="tablist">
+            <button type="button" id="tab-manual-calculator" class="sheet-tab" role="tab" aria-selected="false">Calculator</button>
+            <button type="button" id="tab-manual-spreadsheet" class="sheet-tab" role="tab" aria-selected="false" disabled>Spreadsheet</button>
+            <button type="button" id="tab-manual-manual" class="sheet-tab active" role="tab" aria-selected="true">Manual</button>
+            <div class="sheet-tabbar-actions">
+                <button type="button" id="btn-manual-toggle-all" class="sheet-action-btn">Show All Advanced</button>
+                <button type="button" id="btn-manual-print" class="sheet-action-btn">Print / PDF</button>
+            </div>
+        </div>
+        <div id="manual-container" class="manual-container"></div>
     </div>
 
     <!-- Spreadsheet Export Modal -->
@@ -225,6 +180,7 @@
     <script src="js/comments.js"></script>
     <script src="js/calculator.js"></script>
     <script src="js/spreadsheet.js"></script>
+    <script src="js/manual.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>

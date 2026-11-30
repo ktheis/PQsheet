@@ -29,14 +29,21 @@
     var btnSpreadsheet = document.getElementById('btn-spreadsheet');
 
     var exportModal = document.getElementById('export-modal');
-    var helpModal = document.getElementById('help-modal');
     var sheetExportModal = document.getElementById('sheet-export-modal');
     var sheetPrintArea = document.getElementById('sheet-print-area');
     var btnSheetExport = document.getElementById('btn-sheet-export');
     var spreadsheetView = document.getElementById('spreadsheet-view');
     var spreadsheetContainer = document.getElementById('spreadsheet-container');
     var tabCalculator = document.getElementById('tab-calculator');
+    var tabSheetManual = document.getElementById('tab-sheet-manual');
+    var manualView = document.getElementById('manual-view');
+    var manualContainer = document.getElementById('manual-container');
+    var tabManualCalculator = document.getElementById('tab-manual-calculator');
+    var tabManualSpreadsheet = document.getElementById('tab-manual-spreadsheet');
+    var btnManualToggleAll = document.getElementById('btn-manual-toggle-all');
+    var btnManualPrint = document.getElementById('btn-manual-print');
     var spreadsheetController = null;
+    var manualController = null;
     var lastSheetExportData = null;
 
     // 1. insertAtCaret - Global function for inserting text at textarea caret
@@ -385,8 +392,12 @@
 
     // 9. LocalStorage Session Persistence
     function updateSpreadsheetButton() {
+        var hasHistory = inputLogHistory.length > 0;
         if (btnSpreadsheet) {
-            btnSpreadsheet.disabled = (inputLogHistory.length === 0);
+            btnSpreadsheet.disabled = !hasHistory;
+        }
+        if (manualController) {
+            manualController.setSpreadsheetEnabled(hasHistory);
         }
     }
 
@@ -460,13 +471,43 @@
         exportModal.classList.remove('active');
     }
 
-    // 11. Help Modal Handling
-    function openHelpModal() {
-        helpModal.classList.add('active');
+    // 11. User Manual Tab Handling
+    function initManual() {
+        if (window.Manual && manualView && manualContainer) {
+            manualController = window.Manual.createController({
+                viewEl: manualView,
+                containerEl: manualContainer,
+                tabCalcBtn: tabManualCalculator,
+                tabSheetBtn: tabManualSpreadsheet,
+                toggleAllBtn: btnManualToggleAll,
+                printBtn: btnManualPrint,
+                renderMath: renderMath,
+                onOpenCalculator: function () {
+                    if (commandsTextarea) commandsTextarea.focus();
+                },
+                onOpenSpreadsheet: function () {
+                    openSpreadsheet();
+                },
+                onTryExample: function (code) {
+                    if (!commandsTextarea) return;
+                    commandsTextarea.value = code;
+                    commandsTextarea.rows = Math.max(3, code.split('\n').length);
+                    commandsTextarea.focus();
+                    commandsTextarea.selectionStart = commandsTextarea.value.length;
+                    commandsTextarea.selectionEnd = commandsTextarea.value.length;
+                    commandsTextarea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            });
+        }
     }
 
-    function closeHelpModal() {
-        helpModal.classList.remove('active');
+    function openManual() {
+        if (spreadsheetController && spreadsheetController.isOpen()) {
+            spreadsheetController.close();
+        }
+        if (manualController) {
+            manualController.open();
+        }
     }
 
     // 12. Spreadsheet Tab Handling
@@ -552,9 +593,12 @@
             btnResubmit.addEventListener('click', resubmitHistory);
         }
         btnExport.addEventListener('click', openExportModal);
-        btnHelp.addEventListener('click', openHelpModal);
+        btnHelp.addEventListener('click', openManual);
         if (btnSpreadsheet) {
             btnSpreadsheet.addEventListener('click', openSpreadsheet);
+        }
+        if (tabSheetManual) {
+            tabSheetManual.addEventListener('click', openManual);
         }
         if (btnSheetExport) {
             btnSheetExport.addEventListener('click', openSheetExportModal);
@@ -576,9 +620,10 @@
             }
         });
 
-        // Global Ctrl+Z shortcut when not inside the textarea or spreadsheet
+        // Global Ctrl+Z shortcut when not inside the textarea, spreadsheet, or manual
         document.addEventListener('keydown', function (e) {
             if (spreadsheetController && spreadsheetController.isOpen()) return;
+            if (manualController && manualController.isOpen()) return;
             if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z') && !e.shiftKey) {
                 if (document.activeElement !== commandsTextarea && historyStack.length > 0) {
                     e.preventDefault();
@@ -602,7 +647,6 @@
         document.querySelectorAll('.modal-close-btn, .modal-close-action').forEach(function (btn) {
             btn.addEventListener('click', function () {
                 closeExportModal();
-                closeHelpModal();
                 closeSheetExportModal();
             });
         });
@@ -611,7 +655,6 @@
             overlay.addEventListener('click', function (e) {
                 if (e.target === overlay) {
                     closeExportModal();
-                    closeHelpModal();
                     closeSheetExportModal();
                 }
             });
@@ -692,18 +735,6 @@
             });
         }
 
-        // Help examples click-to-try
-        document.querySelectorAll('.btn-try-example').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var code = this.getAttribute('data-code');
-                if (code) {
-                    commandsTextarea.value = code;
-                    closeHelpModal();
-                    commandsTextarea.focus();
-                }
-            });
-        });
-
         // Welcome examples
         document.querySelectorAll('.welcome-try-btn').forEach(function (btn) {
             btn.addEventListener('click', function () {
@@ -743,6 +774,7 @@
     function init() {
         initSelectors();
         initSpreadsheet();
+        initManual();
         setupEvents();
         updateSpreadsheetButton();
 

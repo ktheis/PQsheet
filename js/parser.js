@@ -546,8 +546,11 @@
         resultQ.comment = comment;
 
         if (identity && state && (identity in state.variables || (state.has && state.has(identity)))) {
-            resultQ.name = '%s';
             var idVar = state.get ? state.get(identity) : state.variables[identity];
+            if (resultQ === idVar && resultQ.copy) {
+                resultQ = resultQ.copy();
+            }
+            resultQ.name = '%s';
             resultQ.provenance = [idVar];
         }
 

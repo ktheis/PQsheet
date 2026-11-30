@@ -92,6 +92,7 @@ def build_standalone(output_filename="pqsheet.html", source_dir=WORKSPACE_DIR):
         os.path.join("js", "comments.js"),
         os.path.join("js", "calculator.js"),
         os.path.join("js", "spreadsheet.js"),
+        os.path.join("js", "manual.js"),
         os.path.join("js", "app.js"),
     ]
 
