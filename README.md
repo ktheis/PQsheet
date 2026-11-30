@@ -14,7 +14,7 @@ PQsheet builds on **PQcalc**, originally developed as a web application at [pqca
    Enter named physical quantities with units, uncertainties, or chemical formulas—for example:
    ```text
    c1 = ?
-   c2 = 3.24 M
+   c2 = 3.24 mM
    V1 = 19.2 mL
    V2 = 132. mL
    c1 = c2 (V2 / V1 )
@@ -23,19 +23,19 @@ PQsheet builds on **PQcalc**, originally developed as a web application at [pqca
 
 2. **Open the Spreadsheet tab**
    Once a calculation is performed, the **spreadsheet** button activates and opens a full-screen **Spreadsheet** tab (after sanity-checking that all quantities are named and no quantity name is reused):
-   - **Value columns** (`c2`, `V1`, `V2`) accept text quantities with units and significant figures (e.g. `19.2 mL`, `0.0500 L`, `1.00 M`).
+   - **Value columns** (`c2`, `V1`, `V2`) accept text quantities with units and significant figures (e.g. `19.2 mL`, `0.0500 L`, `1.00 mM`).
    - **Formula columns** (`c1`) automatically evaluate once all dependent values in a row are present, honoring any `using` unit conversions from the calculation.
    - Row 1 is prefilled from your worked calculation, with a blank row ready for new data. Press **Tab** to move across editable columns and **Enter** in the last row to append a new row. The header row stays pinned while scrolling vertically or horizontally, and your session is saved automatically in `localStorage`.
 
 3. **Export publication-ready tables (`.md`, `.html`, and PDF)**
    Click **Export** in the Spreadsheet tab bar to generate a formatted table where:
-   - **Row 1** shows quantity names and units in **IUPAC quotient style** (taken from the example row, e.g. `c2 / M`, `V1 / mL`, `c1 / (mol/L)`).
+   - **Row 1** shows quantity names and units in **IUPAC quotient style** (taken from the example row, e.g. `c2 / mM`, `V1 / mL`, `c1 / (mmol/L)`).
    - **Row 2** shows the formulas (no `=` sign): plain text in `.md` for easy re-import into PQcalc/PQsheet, and calculator-style rendered math in `.html` and PDF.
    - **Row 3+** converts every entry into its column's Row-1 unit and outputs plain numbers with the proper significant figures (blank rows omitted; incompatible units flagged as `Error`).
 
    Example `.md` export:
    ```markdown
-   | c2 / M | V1 / mL | V2 / mL | c1 / M |
+   | c2 / mM | V1 / mL | V2 / mL | c1 / mM |
    | --- | --- | --- | --- |
    |  |  |  | c2 (V2 / V1 ) |
    | 3.24 | 19.2 | 132. | 22.3 |
@@ -81,6 +81,7 @@ PQsheet/
 │   ├── comments.js        # Chemical equation & algebra comment formatting
 │   ├── calculator.js      # Calculation state, work rendering & unit conversions
 │   ├── spreadsheet.js     # Spreadsheet schema, row evaluator, UI & export formatters
+│   ├── manual.js          # Interactive User Manual tab (Basic/Advanced & live examples)
 │   └── app.js             # Application controller, modals & localStorage persistence
 └── assets/
     ├── favicon.ico

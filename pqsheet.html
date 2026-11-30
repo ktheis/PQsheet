@@ -5633,7 +5633,7 @@ body.manual-open {
                 {
                     caption: 'Quick start: worked dilution calculation',
                     rows: [
-                        'c1 = ?\nc2 = 3.24 M\nV1 = 19.2 mL\nV2 = 132. mL',
+                        'c1 = ?\nc2 = 3.24 mM\nV1 = 19.2 mL\nV2 = 132. mL',
                         'c1 = c2 * (V2 / V1)'
                     ]
                 }
@@ -5918,8 +5918,8 @@ body.manual-open {
                     '<table class="manual-static-table">' +
                         '<thead><tr><th>c2</th><th>V1</th><th>V2</th><th class="formula-col">c1 = c2 * (V2 / V1)</th></tr></thead>' +
                         '<tbody>' +
-                            '<tr><td><code>3.24 M</code></td><td><code>19.2 mL</code></td><td><code>132. mL</code></td><td class="formula-val">22.3 M</td></tr>' +
-                            '<tr><td><code>1.00 M</code></td><td><code>50.0 mL</code></td><td><code>0.250 L</code></td><td class="formula-val">5.00 M</td></tr>' +
+                            '<tr><td><code>3.24 mM</code></td><td><code>19.2 mL</code></td><td><code>132. mL</code></td><td class="formula-val">22.3 mM</td></tr>' +
+                            '<tr><td><code>1.00 mM</code></td><td><code>50.0 mL</code></td><td><code>0.250 L</code></td><td class="formula-val">5.00 mM</td></tr>' +
                         '</tbody>' +
                     '</table>' +
                 '</div>',
@@ -5928,7 +5928,7 @@ body.manual-open {
                     caption: 'Load this calculation, press "go", then click "spreadsheet"',
                     buttonLabel: 'Try in Calculator',
                     rows: [
-                        'c1 = ?\nc2 = 3.24 M\nV1 = 19.2 mL\nV2 = 132. mL\nc1 = c2 * (V2 / V1)'
+                        'c1 = ?\nc2 = 3.24 mM\nV1 = 19.2 mL\nV2 = 132. mL\nc1 = c2 * (V2 / V1)'
                     ]
                 }
             ],
@@ -6003,7 +6003,7 @@ body.manual-open {
                 '<h4>Spreadsheet Export (IUPAC Quotient Format)</h4>' +
                 '<p>Click <strong>Export</strong> inside the Spreadsheet tab to generate publication-ready tables in <strong>Markdown (<code>.md</code>)</strong>, standalone <strong>HTML (<code>.html</code>)</strong>, or <strong>Print / PDF</strong>:</p>' +
                 '<ul>' +
-                    '<li><strong>Row 1:</strong> Quantity names and units in IUPAC quotient style taken from Row 1 (e.g. <code>c2 / M</code>, <code>V1 / mL</code>).</li>' +
+                    '<li><strong>Row 1:</strong> Quantity names and units in IUPAC quotient style taken from Row 1 (e.g. <code>c2 / mM</code>, <code>V1 / mL</code>).</li>' +
                     '<li><strong>Row 2:</strong> Column formulas (plain text in <code>.md</code>; typeset math in <code>.html</code> and PDF).</li>' +
                     '<li><strong>Row 3+:</strong> Every measurement converted into its column\'s Row-1 unit and printed as a plain number with proper significant figures.</li>' +
                 '</ul>',
