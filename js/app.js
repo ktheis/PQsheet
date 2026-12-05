@@ -34,6 +34,7 @@
     var btnSheetExport = document.getElementById('btn-sheet-export');
     var spreadsheetView = document.getElementById('spreadsheet-view');
     var spreadsheetContainer = document.getElementById('spreadsheet-container');
+    var spreadsheetStatsBar = document.getElementById('spreadsheet-stats-bar');
     var tabCalculator = document.getElementById('tab-calculator');
     var tabSheetManual = document.getElementById('tab-sheet-manual');
     var manualView = document.getElementById('manual-view');
@@ -516,6 +517,7 @@
             spreadsheetController = window.Spreadsheet.createController({
                 viewEl: spreadsheetView,
                 tableContainerEl: spreadsheetContainer,
+                statsBarEl: spreadsheetStatsBar,
                 tabCalcBtn: tabCalculator,
                 renderMath: renderMath,
                 onChange: saveState,
