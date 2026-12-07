@@ -275,7 +275,7 @@
             basicHtml:
                 '<p>PQsheet includes an embedded periodic table of IUPAC atomic weights (with uncertainties) and chemical equation typesetting via <code>mhchem</code>:</p>' +
                 '<ul>' +
-                    '<li><strong>Automatic molar masses:</strong> Write <code>M[Formula]</code> anywhere in a calculation—such as <code>M[CaCl2]</code>, <code>M[H2O]</code>, or <code>M[Fe2(SO4)3]</code>—and PQsheet automatically computes the molar mass in \\(\\mathrm{g/mol}\\).</li>' +
+                    '<li><strong>Automatic molar masses:</strong> Write <code>M[Formula]</code> anywhere in a calculation—such as <code>M[CaCl2]</code>, <code>M[Fe2(SO4)3]</code>, or hydrates like <code>M[CuSO4*5H2O]</code>—and PQsheet automatically computes the molar mass in \\(\\mathrm{g/mol}\\).</li>' +
                     '<li><strong>Species-labeled quantities:</strong> Use brackets like <code>m[CaCl2]</code>, <code>n[CaCl2]</code>, or <code>[H3O+]</code> to keep multi-substance stoichiometry problems unambiguous.</li>' +
                     '<li><strong>Chemical equations:</strong> Start a line with <code>!</code> (e.g. <code>! 2 H2 + O2 -&gt; 2 H2O</code>) to display a typeset reaction equation.</li>' +
                 '</ul>',

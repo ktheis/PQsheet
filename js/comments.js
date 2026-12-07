@@ -85,8 +85,8 @@
     }
 
     function displayed_chemical_equation(a, state) {
-        var cond = state.output.length < 2 || !state.output[state.output.length - 2].endsWith('>');
-        if (cond) {
+        var last = state.output.length > 0 ? state.output[state.output.length - 1] : '';
+        if (last && !/(?:<br\s*\/?>|<\/div>|<\/pre>|<hr\s*\/?>)\s*(?:<\/span>)?\s*$/i.test(last)) {
             state.printnlog('<br>');
         }
         var add = '';
@@ -104,7 +104,8 @@
     }
 
     function displayed_algebra(a, state) {
-        if (state.output.length < 2 || !state.output[state.output.length - 2].endsWith('>')) {
+        var last = state.output.length > 0 ? state.output[state.output.length - 1] : '';
+        if (last && !/(?:<br\s*\/?>|<\/div>|<\/pre>|<hr\s*\/?>)\s*(?:<\/span>)?\s*$/i.test(last)) {
             state.printnlog('<br>');
         }
         var expr = a.slice(1);
@@ -256,11 +257,11 @@
         if (a.startsWith('!')) {
             result = displayed_chemical_equation(a, state);
         } else if (a.startsWith('#')) {
-            result = '<span style="font-size:12pt;">' + a.slice(1) + '</span>';
+            result = '<span style="font-size:12pt;">' + a.slice(1) + '</span><br>';
         } else if (a.startsWith('@')) {
             result = displayed_algebra(a, state);
         } else {
-            result = markup_comment(a);
+            result = markup_comment(a) + '<br>';
         }
         state.printnlog(result);
     }

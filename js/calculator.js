@@ -112,9 +112,8 @@
     };
 
     State.prototype.printwork = function (outlog) {
-        var cond1 = this.output.length >= 2;
-        var cond2 = cond1 && !this.output[this.output.length - 2].endsWith('>');
-        if (cond1 && cond2) {
+        var last = this.output.length > 0 ? this.output[this.output.length - 1] : '';
+        if (last && !/(?:<br\s*\/?>|<\/div>|<\/pre>|<hr\s*\/?>)\s*(?:<\/span>)?\s*$/i.test(last)) {
             this.printnlog('<br>');
         }
         this.output = this.output.concat(outlog[0]);

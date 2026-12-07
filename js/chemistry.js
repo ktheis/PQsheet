@@ -195,10 +195,74 @@
         return result;
     }
 
+    // Splits adduct/hydrate formulas on '*', '·', or '•' at parenthesis depth 0
+    function splitAdductParts(text) {
+        var parts = [];
+        var depth = 0;
+        var start = 0;
+        for (var i = 0; i < text.length; i++) {
+            var ch = text[i];
+            if (ch === '(') {
+                depth++;
+            } else if (ch === ')') {
+                if (depth > 0) depth--;
+            } else if (depth === 0 && (ch === '*' || ch === '\u00b7' || ch === '\u2022')) {
+                parts.push(text.slice(start, i));
+                start = i + 1;
+            }
+        }
+        parts.push(text.slice(start));
+        return parts;
+    }
+
+    // Parses an optional leading stoichiometric coefficient (integer, decimal, or fraction)
+    function parseLeadingCoeff(part, fullText) {
+        var trimmed = part.trim();
+        if (!trimmed) {
+            throw new Error("Empty hydrate/adduct component in formula: " + fullText);
+        }
+        var coeff = 1;
+        var formula = trimmed;
+        var m = /^((?:\d+(?:\.\d+)?|\.\d+)(?:\/\d+)?)\s*(.*)$/.exec(trimmed);
+        if (m) {
+            var numStr = m[1];
+            formula = m[2].trim();
+            if (!formula) {
+                throw new Error("Missing formula after coefficient in: " + fullText);
+            }
+            if (numStr.indexOf('/') !== -1) {
+                var fParts = numStr.split('/');
+                var num = parseFloat(fParts[0]);
+                var den = parseFloat(fParts[1]);
+                if (den === 0) {
+                    throw new Error("Invalid fractional coefficient in formula: " + fullText);
+                }
+                coeff = num / den;
+            } else {
+                coeff = parseFloat(numStr);
+            }
+        }
+        return [coeff, formula];
+    }
+
     // Calculates molar mass as a Q quantity
     function molar_mass(text) {
         var M = new Q(0.0);
-        var tx = text.replace(/\(aq\)/g, '').replace(/\(s\)/g, '').replace(/\(l\)/g, '').replace(/\(g\)/g, '');
+        var tx = text.replace(/\(aq\)/g, '').replace(/\(s\)/g, '').replace(/\(l\)/g, '').replace(/\(g\)/g, '').trim();
+
+        var adductParts = splitAdductParts(tx);
+        if (adductParts.length > 1) {
+            for (var pIdx = 0; pIdx < adductParts.length; pIdx++) {
+                var parsed = parseLeadingCoeff(adductParts[pIdx], text);
+                var coeff = parsed[0];
+                var subFormula = parsed[1];
+                M = M.add(new Q(coeff).mul(molar_mass(subFormula)));
+            }
+            M.provenance = null;
+            M.name = 'M[' + text + ']';
+            return M;
+        }
+
         var chList = chunks(tx);
 
         for (var i = 0; i < chList.length; i++) {
